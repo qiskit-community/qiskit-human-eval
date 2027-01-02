@@ -57,7 +57,7 @@
     },
     {
         "task_id": "qiskitHumanEval/7",
-        "prompt": "Generate a 1 qubit QuantumCircuit with a parametrized Rx gate with parameter \"theta\".\nYou must implement this using a function named `create_parametrized_gate` with no arguments.",
+        "prompt": "Generate a 1 qubit QuantumCircuit with a parametrized Rx gate with parameter \"theta\". The full circuit must implement Rx(theta) up to global phase and have no other free parameters.\nYou must implement this using a function named `create_parametrized_gate` with no arguments.",
         "canonical_solution": "from qiskit.circuit import QuantumCircuit, Parameter\n\ndef create_parametrized_gate():\n    theta = Parameter(\"theta\")\n    quantum_circuit = QuantumCircuit(1)\n    quantum_circuit.rx(theta, 0)\n    return quantum_circuit\n",
         "entry_point": "create_parametrized_gate",
         "difficulty_scale": "basic",
@@ -65,7 +65,7 @@
     },
     {
         "task_id": "qiskitHumanEval/8",
-        "prompt": "Return a 1-qubit QuantumCircuit with a parametrized Rx gate and parameter \"theta\". If value is not None, return the circuit with value assigned to theta.\nYou must implement this using a function named `rx_gate` with the following arguments: value.",
+        "prompt": "Return a 1-qubit QuantumCircuit with a parametrized Rx gate and parameter \"theta\". The full circuit must implement Rx(theta) up to global phase and have no other free parameters. If value is not None, return the circuit with value assigned to theta.\n`value` defaults to None.\nYou must implement this using a function named `rx_gate` with the following arguments: value.",
         "canonical_solution": "from qiskit.circuit import QuantumCircuit, Parameter\n\ndef rx_gate(value=None):\n    theta = Parameter(\"theta\")\n    quantum_circuit = QuantumCircuit(1)\n    quantum_circuit.rx(theta, 0)\n    if value is not None:\n        return quantum_circuit.assign_parameters({theta: value})\n    return quantum_circuit\n",
         "entry_point": "rx_gate",
         "difficulty_scale": "basic",
